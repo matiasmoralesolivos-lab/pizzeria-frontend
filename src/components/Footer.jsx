@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <footer className="bg-dark text-white text-center p-3 mt-5">
-      © 2021 - Pizzería Mamma Mia! - Todos los derechos reservados
+      © 2026 - Pizza di Legno - Todos los derechos reservados
     </footer>
   );
 };

@@ -1,63 +1,518 @@
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f3f3;
+
+/* ========================================
+   PIZZA DI LEGNO - IDENTIDAD VISUAL
+======================================== */
+
+:root {
+  /* Paleta oficial */
+  --color-charcoal: #191916;
+  --color-charcoal-soft: #252522;
+  --color-ivory: #E9E0CF;
+  --color-wine: #702D2B;
+  --color-gold: #A88B54;
+
+  /* Colores complementarios */
+  --color-text-muted: #A9A397;
+  --color-border: rgba(168, 139, 84, 0.3);
+
+  /* Tipografías */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lato", Arial, sans-serif;
 }
 
-img {
-  width: 200px;
-  height: 300px;
-}
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
 
-.pizzacard {
-  border: solid 1px black;
-}
-
-.form {
-  margin: 24px auto;
-  padding: 20px;
-  border: solid 2px black;
-  border-radius: 8px;
-  width: min(90vw, 320px);
-  background: #ffffff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.form label,
-.form input,
-.form button {
-  width: 100%;
-}
-
-.form input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+* {
   box-sizing: border-box;
 }
 
-.form button {
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* ========================================
+   TIPOGRAFÍA
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-ivory);
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--color-ivory);
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+button,
+.btn {
+  font-family: var(--font-body);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-primary,
+.btn-danger {
+  background-color: var(--color-wine);
+  border-color: var(--color-wine);
+  color: var(--color-ivory);
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+  background-color: #853936;
+  border-color: #853936;
+}
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+.form {
+  width: min(90vw, 380px);
+  margin: 48px auto;
+  padding: 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  background-color: var(--color-charcoal-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.form h2 {
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.form label {
+  color: var(--color-ivory);
+  font-size: 0.95rem;
+}
+
+.form input {
+  width: 100%;
   padding: 12px;
-  background: #333;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
+
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+
+  border: 1px solid #514E45;
+  border-radius: 5px;
+  outline: none;
+}
+
+.form input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 2px rgba(168, 139, 84, 0.15);
+}
+
+.form button {
+  width: 100%;
+  padding: 12px;
+
+  background-color: var(--color-wine);
+  color: var(--color-ivory);
+
+  border: 1px solid var(--color-wine);
+  border-radius: 5px;
+
   cursor: pointer;
 }
 
 .form button:hover {
-  background: #222;
+  background-color: #853936;
 }
+
+/* ========================================
+   IMÁGENES
+======================================== */
+
+img {
+  max-width: 100%;
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
 
 @media (max-width: 480px) {
   .form {
-    padding: 18px;
-    gap: 12px;
+    padding: 22px;
+    margin: 30px auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
 
+/* ========================================
+   NAVBAR - PIZZA DI LEGNO
+======================================== */
+
+.main-navbar {
+  width: 100%;
+  background-color: var(--color-charcoal);
+  border-bottom: 1px solid var(--color-border);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar-inner {
+  max-width: 1400px;
+  min-height: 86px;
+  margin: 0 auto;
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* MARCA */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-ivory);
+  text-decoration: none;
+}
+
+.brand-symbol {
+  color: var(--color-gold);
+  font-size: 2rem;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-name span {
+  color: var(--color-wine);
+}
+
+/* NAVEGACIÓN */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a,
+.nav-account {
+  color: var(--color-ivory);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-account:hover {
+  color: var(--color-gold);
+}
+
+/* ACCIONES */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-account {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.nav-register {
+  padding: 9px 16px;
+  background-color: var(--color-wine);
+  color: var(--color-ivory);
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background-color 0.25s ease;
+}
+
+.nav-register:hover {
+  background-color: #853936;
+  color: var(--color-ivory);
+}
+
+/* CARRITO */
+
+.nav-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 20px;
+  border-left: 1px solid var(--color-border);
+
+  color: var(--color-ivory);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.nav-cart:hover {
+  color: var(--color-gold);
+}
+
+.cart-total {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding: 16px 5%;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-links,
+  .nav-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .nav-links {
+    flex: 1;
+  }
+
+  .nav-cart {
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 1.55rem;
+  }
+}
+
+/* ========================================
+   IMÁGENES DE LAS PIZZAS
+======================================== */
+
+.pizza-image-container {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background-color: var(--color-charcoal-soft);
+}
+
+.pizza-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pizza-ingredients {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+/* ========================================
+   PIZZA CARDS - PIZZA DI LEGNO
+======================================== */
+
+.pizza-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background-color: var(--color-charcoal-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pizza-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pizza-image-container {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+}
+
+.pizza-image-container img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pizza-card:hover .pizza-image-container img {
+  transform: scale(1.04);
+}
+
+.pizza-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  gap: 12px;
+}
+
+.pizza-card-title {
+  margin: 0;
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-transform: capitalize;
+}
+
+.pizza-card-description {
+  margin: 0;
+  color: var(--color-ivory);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.pizza-ingredients {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.pizza-card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pizza-price {
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.pizza-buy-button {
+  width: 100%;
+  padding: 11px 16px;
+
+  background-color: var(--color-wine);
+  color: var(--color-ivory);
+
+  border: 1px solid var(--color-wine);
+  border-radius: 3px;
+
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.pizza-buy-button:hover {
+  background-color: #853936;
+  border-color: #853936;
+}
+
+@media (max-width: 576px) {
+  .pizza-card-body {
+    padding: 17px;
+  }
+
+  .pizza-card-title {
+    font-size: 1.6rem;
+  }
+}

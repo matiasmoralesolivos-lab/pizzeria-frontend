@@ -1,51 +1,43 @@
+
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
-import { Link } from "react-router-dom";
+import { UserContext } from "../context/UserContext";
 
 const CardPizza = ({ pizza }) => {
   const { addToCart } = useContext(CartContext);
+  const { token } = useContext(UserContext);
 
   return (
-    <div className="card shadow-sm">
-      <img
-        src={pizza.img}
-        className="card-img-top p-2"
-        alt={pizza.name}
-        style={{
-          width: "100%",
-          height: "250px",
-          objectFit: "contain",
-          backgroundColor: "#fff",
-        }}
-      />
+    <article className="pizza-card">
+      <div className="pizza-image-container">
+        <img src={pizza.img} alt={`Pizza ${pizza.name}`} />
+      </div>
 
-      <div className="card-body d-flex flex-column">
-        <h5 className="card-title text-capitalize">
-          {pizza.name}
-        </h5>
+      <div className="pizza-card-body">
+        <h3 className="pizza-card-title">{pizza.name}</h3>
 
-        <p>
-          <strong>Ingredientes:</strong>
+        <p className="pizza-card-description">{pizza.desc}</p>
+
+        <p className="pizza-ingredients">
+          {pizza.ingredients.join(" · ")}
         </p>
 
-        <ul>
-          {pizza.ingredients.map((ingredient, index) => (
-            <li key={index}>🍕 {ingredient}</li>
-          ))}
-        </ul>
+        <div className="pizza-card-footer">
+          <span className="pizza-price">
+            ${pizza.price.toLocaleString("es-CL")}
+          </span>
 
-        <h4 className="mt-auto text-center">
-          ${pizza.price.toLocaleString("es-CL")}
-        </h4>
-
-        <button
-          className="btn btn-dark mt-2"
-          onClick={() => addToCart(pizza)}
-        >
-          Añadir
-        </button>
+          {token && (
+            <button
+              className="pizza-buy-button"
+              onClick={() => addToCart(pizza)}
+            >
+              Añadir al carrito
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 
