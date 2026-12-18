@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import { UserContext } from "../context/UserContext";
@@ -142,27 +141,18 @@ const Bebidas = () => {
                   key={beverage.id}
                 >
                   <article className="beverage-card">
-
                     {/* Identidad visual LEGNO / BEVANDE */}
-                    <div className="beverage-brand-panel">
-                      <h3 className="beverage-brand-name">LEGNO</h3>
-
-                      <span className="beverage-brand-subtitle">
-                        B E V A N D E
-                      </span>
-
-                      <span className="beverage-brand-line"></span>
-
-                      <span className="beverage-brand-caption">
-                        SELECCIÓN DE LA CASA
-                      </span>
+                    <div className="beverage-image-container">
+                      {beverage.img ? (
+                        <img src={beverage.img} alt={beverage.name} />
+                      ) : (
+                        <div className="beverage-image-placeholder">LEGNO</div>
+                      )}
                     </div>
 
                     {/* Información de la bebida */}
                     <div className="beverage-card-body">
-                      <h3 className="beverage-card-title">
-                        {beverage.name}
-                      </h3>
+                      <h3 className="beverage-card-title">{beverage.name}</h3>
 
                       <p className="beverage-card-description">
                         {beverage.desc}
@@ -188,7 +178,6 @@ const Bebidas = () => {
                         )}
                       </div>
                     </div>
-
                   </article>
                 </div>
               ))}
