@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import { UserContext } from "../context/UserContext";
-import "../Bebidas.css";
+import "../bebidas.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
