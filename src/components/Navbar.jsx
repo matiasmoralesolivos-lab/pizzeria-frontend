@@ -25,6 +25,10 @@ const Navbar = () => {
           <NavLink to="/" end>
             Menú
           </NavLink>
+
+          <NavLink to="/bebidas">
+            Bebidas
+          </NavLink>
         </div>
 
         {/* ACCIONES */}

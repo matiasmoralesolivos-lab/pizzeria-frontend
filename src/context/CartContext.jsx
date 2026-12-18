@@ -1,3 +1,4 @@
+
 import { createContext, useState } from "react";
 
 export const CartContext = createContext();
@@ -6,24 +7,24 @@ const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
   // AGREGAR PRODUCTO
-  const addToCart = (pizza) => {
-    const pizzaExist = cart.find(
-      (item) => item.id === pizza.id
+  const addToCart = (product) => {
+    const productExists = cart.find(
+      (item) => item.id === product.id && item.type === product.type
     );
 
-    if (pizzaExist) {
-      const updatedCart = cart.map((item) =>
-        item.id === pizza.id
-          ? { ...item, count: item.count + 1 }
-          : item
+    if (productExists) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id && item.type === product.type
+            ? { ...item, count: item.count + 1 }
+            : item
+        )
       );
-
-      setCart(updatedCart);
     } else {
       setCart([
         ...cart,
         {
-          ...pizza,
+          ...product,
           count: 1,
         },
       ]);
@@ -32,26 +33,26 @@ const CartProvider = ({ children }) => {
 
   // AUMENTAR
   const increaseQuantity = (id) => {
-    const updatedCart = cart.map((item) =>
-      item.id === id
-        ? { ...item, count: item.count + 1 }
-        : item
+    setCart(
+      cart.map((item) =>
+        item.id === id
+          ? { ...item, count: item.count + 1 }
+          : item
+      )
     );
-
-    setCart(updatedCart);
   };
 
   // DISMINUIR
   const decreaseQuantity = (id) => {
-    const updatedCart = cart
-      .map((item) =>
-        item.id === id
-          ? { ...item, count: item.count - 1 }
-          : item
-      )
-      .filter((item) => item.count > 0);
-
-    setCart(updatedCart);
+    setCart(
+      cart
+        .map((item) =>
+          item.id === id
+            ? { ...item, count: item.count - 1 }
+            : item
+        )
+        .filter((item) => item.count > 0)
+    );
   };
 
   // TOTAL
@@ -60,12 +61,10 @@ const CartProvider = ({ children }) => {
     0
   );
 
-
   // VACIAR CARRITO
-const clearCart = () => {
-  setCart([]);
-};
-
+  const clearCart = () => {
+    setCart([]);
+  };
 
   return (
     <CartContext.Provider
@@ -74,7 +73,7 @@ const clearCart = () => {
         addToCart,
         increaseQuantity,
         decreaseQuantity,
-          clearCart,
+        clearCart,
         total,
       }}
     >
@@ -82,6 +81,5 @@ const clearCart = () => {
     </CartContext.Provider>
   );
 };
-
 
 export default CartProvider;

@@ -1,16 +1,10 @@
-
 import { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import { UserContext } from "../context/UserContext";
 
 const Cart = () => {
-  const {
-    cart,
-    increaseQuantity,
-    decreaseQuantity,
-    total,
-    clearCart,
-  } = useContext(CartContext);
+  const { cart, increaseQuantity, decreaseQuantity, total, clearCart } =
+    useContext(CartContext);
 
   const { token } = useContext(UserContext);
 
@@ -32,9 +26,10 @@ const Cart = () => {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          items: cart.map((pizza) => ({
-            id: pizza.id.toLowerCase(),
-            quantity: pizza.count,
+          items: cart.map((product) => ({
+            id: product.id,
+            type: product.type,
+            quantity: product.count,
           })),
         }),
       });
@@ -63,10 +58,7 @@ const Cart = () => {
         <div className="alert alert-success mt-3">
           <h4>¡Pedido realizado con éxito!</h4>
           <p>Número de pedido: {successOrder.id}</p>
-          <p>
-            Total confirmado: $
-            {successOrder.total.toLocaleString("es-CL")}
-          </p>
+          <p>Total confirmado: ${successOrder.total.toLocaleString("es-CL")}</p>
         </div>
       ) : (
         <>
@@ -115,9 +107,7 @@ const Cart = () => {
             ))
           )}
 
-          <h3 className="mt-4">
-            Total: ${total.toLocaleString("es-CL")}
-          </h3>
+          <h3 className="mt-4">Total: ${total.toLocaleString("es-CL")}</h3>
 
           {!token && <p>Inicia sesión para realizar tu pedido.</p>}
 
@@ -130,9 +120,7 @@ const Cart = () => {
           </button>
 
           {errorMessage && (
-            <div className="alert alert-danger mt-3">
-              {errorMessage}
-            </div>
+            <div className="alert alert-danger mt-3">{errorMessage}</div>
           )}
         </>
       )}

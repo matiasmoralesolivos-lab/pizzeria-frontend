@@ -30,7 +30,7 @@ const CardPizza = ({ pizza }) => {
           {token && (
             <button
               className="pizza-buy-button"
-              onClick={() => addToCart(pizza)}
+              onClick={() => addToCart({ ...pizza, type: "pizza" })}
             >
               Añadir al carrito
             </button>
